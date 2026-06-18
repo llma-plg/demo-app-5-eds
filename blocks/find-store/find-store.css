@@ -1,0 +1,183 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* Required for correct iframe sizing — AEM section margins inflate shadow body */
+main > div,
+main > .section,
+main > .section:first-of-type {
+  margin: 0;
+}
+main > .section > div {
+  max-width: none;
+  padding: 0;
+}
+body {
+  overflow: auto;
+}
+
+main .find-store {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  padding: 16px;
+  background: transparent;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 280px;
+}
+
+/* Empty state — centered search card */
+main .find-store .find-store-empty {
+  max-width: 400px;
+  width: 100%;
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+main .find-store .pin-icon {
+  opacity: 0.7;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: center;
+}
+
+main .find-store .find-store-empty h2 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 16px 0;
+}
+
+main .find-store .store-search-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+main .find-store .city-input,
+main .find-store .country-select {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: none;
+  background: #fff;
+  color: #333;
+  font-size: 14px;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+main .find-store .city-input::placeholder {
+  color: #999;
+}
+
+main .find-store .search-btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s;
+  font-family: inherit;
+}
+
+main .find-store .search-btn:hover {
+  opacity: 0.9;
+}
+
+/* Store cards — horizontal flex row, max 2 visible */
+main .find-store .store-cards-wrapper {
+  position: relative;
+  max-width: 580px;
+  width: 100%;
+}
+
+main .find-store .store-cards {
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+  justify-content: center;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+main .find-store .store-cards::-webkit-scrollbar {
+  display: none;
+}
+
+main .find-store .store-card {
+  flex: 0 0 260px;
+  border-radius: 12px;
+  padding: 16px;
+  box-sizing: border-box;
+  scroll-snap-align: start;
+}
+
+main .find-store .store-pin {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+main .find-store .store-name {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+main .find-store .store-address {
+  font-size: 12px;
+  opacity: 0.78;
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+main .find-store .store-phone {
+  font-size: 12px;
+  color: #2563eb;
+  margin-bottom: 6px;
+}
+
+main .find-store .store-hours {
+  font-size: 11px;
+  opacity: 0.65;
+}
+
+/* Dark mode — support both prefers-color-scheme and body.dark */
+@media (prefers-color-scheme: dark) {
+  main .find-store {
+    background: transparent;
+  }
+  main .find-store .city-input,
+  main .find-store .country-select {
+    background: #fff;
+    color: #333;
+  }
+  main .find-store .store-phone {
+    color: #60a5fa;
+  }
+}
+
+body.dark main .find-store {
+  background: transparent;
+}
+
+body.dark main .find-store .city-input,
+body.dark main .find-store .country-select {
+  background: #fff;
+  color: #333;
+}
+
+body.dark main .find-store .store-phone {
+  color: #60a5fa;
+}
